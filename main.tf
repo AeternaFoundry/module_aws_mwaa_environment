@@ -5,27 +5,27 @@ resource "aws_mwaa_environment" "mwaa_environments" {
   execution_role_arn               = each.value.execution_role_arn
   name                             = each.value.name
   source_bucket_arn                = each.value.source_bucket_arn
-  webserver_access_mode            = each.value.webserver_access_mode
-  tags_all                         = each.value.tags_all
-  tags                             = each.value.tags
-  startup_script_s3_path           = each.value.startup_script_s3_path
-  startup_script_s3_object_version = each.value.startup_script_s3_object_version
-  schedulers                       = each.value.schedulers
-  requirements_s3_path             = each.value.requirements_s3_path
-  requirements_s3_object_version   = each.value.requirements_s3_object_version
-  region                           = each.value.region
-  plugins_s3_path                  = each.value.plugins_s3_path
-  min_workers                      = each.value.min_workers
-  weekly_maintenance_window_start  = each.value.weekly_maintenance_window_start
-  min_webservers                   = each.value.min_webservers
-  max_workers                      = each.value.max_workers
-  max_webservers                   = each.value.max_webservers
-  kms_key                          = each.value.kms_key
-  environment_class                = each.value.environment_class
-  endpoint_management              = each.value.endpoint_management
-  airflow_version                  = each.value.airflow_version
   airflow_configuration_options    = each.value.airflow_configuration_options
+  airflow_version                  = each.value.airflow_version
+  endpoint_management              = each.value.endpoint_management
+  environment_class                = each.value.environment_class
+  kms_key                          = each.value.kms_key
+  max_webservers                   = each.value.max_webservers
+  max_workers                      = each.value.max_workers
+  min_webservers                   = each.value.min_webservers
+  min_workers                      = each.value.min_workers
   plugins_s3_object_version        = each.value.plugins_s3_object_version
+  plugins_s3_path                  = each.value.plugins_s3_path
+  region                           = each.value.region
+  requirements_s3_object_version   = each.value.requirements_s3_object_version
+  requirements_s3_path             = each.value.requirements_s3_path
+  schedulers                       = each.value.schedulers
+  startup_script_s3_object_version = each.value.startup_script_s3_object_version
+  startup_script_s3_path           = each.value.startup_script_s3_path
+  tags                             = each.value.tags
+  tags_all                         = each.value.tags_all
+  webserver_access_mode            = each.value.webserver_access_mode
+  weekly_maintenance_window_start  = each.value.weekly_maintenance_window_start
   worker_replacement_strategy      = each.value.worker_replacement_strategy
 
   network_configuration {
@@ -71,6 +71,15 @@ resource "aws_mwaa_environment" "mwaa_environments" {
           log_level = worker_logs.value.log_level
         }
       }
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }

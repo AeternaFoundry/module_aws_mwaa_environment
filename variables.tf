@@ -48,6 +48,10 @@ Optional:
         - worker_logs (optional, block):
             - enabled (optional)
             - log_level (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -55,27 +59,27 @@ EOT
     execution_role_arn               = string
     name                             = string
     source_bucket_arn                = string
-    webserver_access_mode            = optional(string)
-    tags_all                         = optional(map(string))
-    tags                             = optional(map(string))
-    startup_script_s3_path           = optional(string)
-    startup_script_s3_object_version = optional(string)
-    schedulers                       = optional(number)
-    requirements_s3_path             = optional(string)
-    requirements_s3_object_version   = optional(string)
-    region                           = optional(string)
-    plugins_s3_path                  = optional(string)
-    min_workers                      = optional(number)
-    weekly_maintenance_window_start  = optional(string)
-    min_webservers                   = optional(number)
-    max_workers                      = optional(number)
-    max_webservers                   = optional(number)
-    kms_key                          = optional(string)
-    environment_class                = optional(string)
-    endpoint_management              = optional(string)
-    airflow_version                  = optional(string)
     airflow_configuration_options    = optional(map(string))
+    airflow_version                  = optional(string)
+    endpoint_management              = optional(string)
+    environment_class                = optional(string)
+    kms_key                          = optional(string)
+    max_webservers                   = optional(number)
+    max_workers                      = optional(number)
+    min_webservers                   = optional(number)
+    min_workers                      = optional(number)
     plugins_s3_object_version        = optional(string)
+    plugins_s3_path                  = optional(string)
+    region                           = optional(string)
+    requirements_s3_object_version   = optional(string)
+    requirements_s3_path             = optional(string)
+    schedulers                       = optional(number)
+    startup_script_s3_object_version = optional(string)
+    startup_script_s3_path           = optional(string)
+    tags                             = optional(map(string))
+    tags_all                         = optional(map(string))
+    webserver_access_mode            = optional(string)
+    weekly_maintenance_window_start  = optional(string)
     worker_replacement_strategy      = optional(string)
     network_configuration = object({
       security_group_ids = set(string)
@@ -102,6 +106,11 @@ EOT
         enabled   = optional(bool)
         log_level = optional(string)
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
